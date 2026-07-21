@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>US COVID-19 Pandemic Timeline</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load D3 and d3-annotation -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3-annotation/2.5.1/d3-annotation.min.js"></script>
+</head>
+<body>
+    <div id="container">
+        <h1>The Progression of COVID-19 in the United States</h1>
+        <p id="scene-description">Loading data...</p>
+        
+        <div id="controls">
+            <button id="prev-btn" disabled>Previous Phase</button>
+            <button id="next-btn">Next Phase</button>
+        </div>
+
+        <div id="vis-container">
+            <!-- D3 will append the SVG here -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
