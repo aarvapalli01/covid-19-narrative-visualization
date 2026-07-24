@@ -29,7 +29,8 @@ The visualization follows a guided narrative structure that moves from a broad o
 
 ## 📁 Data Source
 
-The visualization uses COVID-19 case data from the New York Times U.S. dataset.
+The visualization uses COVID-19 case data from the New York Times U.S. dataset, available at:
+➡️ https://github.com/nytimes/covid-19-data
 
 ## ▶️ How to Run
 
@@ -41,5 +42,3 @@ The visualization uses COVID-19 case data from the New York Times U.S. dataset.
 
 Access the live visualization here:
 ➡️ https://aarvapalli01.github.io/covid-19-narrative-visualization/
-
-You can also view it locally by opening [index.html](index.html) in your browser.
