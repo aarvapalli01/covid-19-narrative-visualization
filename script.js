@@ -10,8 +10,7 @@ const scenes = [
         endDate: new Date("2020-12-31"),
         annotations: [{
             note: { title: "Winter Surge Begins", label: "Cases spike as holidays approach." },
-            data: { date: "2020-11-15", cases: 11000000 },
-            dy: -50, dx: -50
+            data: { date: "2020-11-15", cases: 11000000 }
         }]
     },
     {
@@ -20,8 +19,7 @@ const scenes = [
         endDate: new Date("2021-12-31"),
         annotations: [{
             note: { title: "Delta Peak", label: "A massive summer/fall wave." },
-            data: { date: "2021-09-01", cases: 39000000 },
-            dy: -30, dx: -70
+            data: { date: "2021-09-01", cases: 39000000 }
         }]
     },
     {
@@ -30,8 +28,7 @@ const scenes = [
         endDate: new Date("2023-03-23"), // End of NYT dataset
         annotations: [{
             note: { title: "Omicron Explosion", label: "Unprecedented rate of infection." },
-            data: { date: "2022-01-15", cases: 65000000 },
-            dy: 30, dx: -80
+            data: { date: "2022-01-15", cases: 65000000 }
         }]
     }
 ];
@@ -41,12 +38,22 @@ const margin = {top: 50, right: 150, bottom: 50, left: 80},
       width = 800 - margin.left - margin.right,
       height = 500 - margin.top - margin.bottom;
 
-const svg = d3.select("#vis-container")
-  .append("svg")
-    .attr("width", width + margin.left + margin.right)
-    .attr("height", height + margin.top + margin.bottom)
+const visContainer = d3.select("#vis-container");
+const tooltip = visContainer.append("div")
+  .attr("id", "tooltip")
+  .attr("class", "tooltip");
+
+const svg = visContainer.append("svg")
+  .attr("width", width + margin.left + margin.right)
+  .attr("height", height + margin.top + margin.bottom)
   .append("g")
     .attr("transform", `translate(${margin.left},${margin.top})`);
+
+visContainer.on("click", function(event) {
+    if (!event.target.closest(".annotation-marker") && !event.target.closest("#tooltip")) {
+        hideTooltip();
+    }
+});
 
 // Load Data
 d3.csv("https://raw.githubusercontent.com/nytimes/covid-19-data/master/us.csv", function(d) {
@@ -84,6 +91,8 @@ function updateScene() {
     // Update Button States
     d3.select("#prev-btn").property("disabled", currentScene === 0);
     d3.select("#next-btn").property("disabled", currentScene === scenes.length - 1);
+
+    hideTooltip();
 
     // Filter Data based on Scene Parameter
     const filteredData = rawData.filter(d => d.date <= sceneData.endDate);
@@ -123,16 +132,56 @@ function updateScene() {
     svg.append("text").attr("transform", "rotate(-90)").attr("y", -60).attr("x", -height/2).style("text-anchor", "middle").text("Cumulative Cases");
 
     // ANNOTATIONS
-    const type = d3.annotationCalloutElbow;
-    const annotations = sceneData.annotations.map(a => ({
-        note: { title: a.note.title, label: a.note.label, wrap: 150 },
-        x: x(new Date(a.data.date)),
-        y: y(a.data.cases),
-        dy: a.dy, dx: a.dx,
-        type: type,
-        color: ["#333"]
-    }));
+    const annotationsLayer = svg.append("g").attr("class", "annotation-layer");
 
-    const makeAnnotations = d3.annotation().annotations(annotations);
-    svg.append("g").attr("class", "annotation-group").call(makeAnnotations);
+    annotationsLayer.selectAll(".annotation-marker")
+      .data(sceneData.annotations)
+      .enter()
+      .append("g")
+      .attr("class", "annotation-marker")
+      .attr("transform", d => `translate(${x(new Date(d.data.date))}, ${y(d.data.cases)})`)
+      .on("click", function(event, d) {
+          event.stopPropagation();
+          showTooltip(event, d);
+      })
+      .each(function() {
+          d3.select(this)
+            .append("circle")
+            .attr("class", "marker-dot")
+            .attr("r", 7);
+
+          d3.select(this)
+            .append("circle")
+            .attr("class", "marker-hitbox")
+            .attr("r", 14)
+            .style("fill", "transparent");
+      });
+}
+
+function showTooltip(event, annotation) {
+    const container = visContainer.node();
+    const [xPos, yPos] = d3.pointer(event, container);
+    const tooltipWidth = 220;
+    const tooltipHeight = 120;
+    const left = Math.min(Math.max(xPos + 16, 12), container.clientWidth - tooltipWidth - 12);
+    const top = Math.min(Math.max(yPos + 16, 12), container.clientHeight - tooltipHeight - 12);
+
+    tooltip.html(`
+        <button class="tooltip-close" type="button" aria-label="Close tooltip">×</button>
+        <strong>${annotation.note.title}</strong>
+        <p>${annotation.note.label}</p>
+    `)
+      .style("left", `${left}px`)
+      .style("top", `${top}px`)
+      .classed("visible", true);
+
+    tooltip.select(".tooltip-close")
+      .on("click", function(evt) {
+          evt.stopPropagation();
+          hideTooltip();
+      });
+}
+
+function hideTooltip() {
+    tooltip.classed("visible", false).html("");
 }
