@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>US COVID-19 Pandemic Timeline</title>
     <link rel="stylesheet" href="style.css">
     <!-- Load D3 and d3-annotation -->
@@ -14,13 +14,30 @@
         <h1>The Progression of COVID-19 in the United States</h1>
         <p id="scene-description">Loading data...</p>
         
+        <!-- Scene Controls -->
         <div id="controls">
-            <button id="prev-btn" disabled>Previous Phase</button>
-            <button id="next-btn">Next Phase</button>
+            <button id="prev-btn" disabled>← Previous Phase</button>
+            <button id="next-btn">Next Phase →</button>
+        </div>
+
+        <!-- Interactive Date Filter Bar -->
+        <div id="filter-bar">
+            <label for="start-date">Filter From:</label>
+            <input type="date" id="start-date">
+            <label for="end-date">To:</label>
+            <input type="date" id="end-date">
+            <button id="reset-filter-btn">Reset Phase Filter</button>
+        </div>
+
+        <!-- User Guidance / Affordance Banner -->
+        <div id="instruction-banner">
+            💡 <strong>Interactive Features:</strong> Hover anywhere along the trend line to inspect exact daily statistics. Adjust the date filters above to zoom into custom timeframes.
         </div>
 
         <div id="vis-container">
-            <!-- D3 will append the SVG here -->
+            <!-- Tooltip element -->
+            <div id="tooltip" class="tooltip" style="opacity: 0;"></div>
+            <!-- D3 appends SVG here -->
         </div>
     </div>
     <script src="script.js"></script>
