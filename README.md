@@ -15,9 +15,10 @@ The visualization follows a guided narrative structure that moves from a broad o
 ## 📊 What the Visualization Shows
 
 - A line chart of cumulative U.S. COVID-19 cases over time
-- Step-by-step progression through major pandemic phases
+- A guided narrative that moves through three major pandemic phases with Previous and Next controls
 - Highlighted annotations for important milestones and surges
-- Interactive navigation with Previous and Next controls
+- Interactive hover tooltips that reveal daily statistics for selected points
+- Custom date-range filtering with a reset button to explore specific time windows
 
 ## 🛠️ Technologies Used
 
@@ -36,7 +37,9 @@ The visualization uses COVID-19 case data from the New York Times U.S. dataset, 
 
 1. Open the project folder in your browser.
 2. Launch [index.html](index.html) directly in a browser.
-3. Use the navigation buttons to move through the narrative scenes.
+3. Use the Previous and Next Phase buttons to move through the narrative scenes.
+4. Hover over the chart to inspect daily case and death values.
+5. Adjust the date filters to zoom into a custom timeframe, then use Reset Phase Filter to return to the current scene range.
 
 ## 🌐 Live View
 
